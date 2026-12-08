@@ -434,6 +434,11 @@ body, html {
     animation: expandTitle 0.8s ease-in-out forwards;
 }
 
+.packshot-box .main-text .red-bold {
+    font-size: inherit;
+    line-height: inherit;
+}
+
 @media (max-width: 767px) {
     #app {
         width: 100vw;

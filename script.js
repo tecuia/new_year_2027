@@ -313,34 +313,22 @@ document.addEventListener('DOMContentLoaded', () => {
         packshotVideo.play().catch(e => console.log(e));
     }
 
-    // скип(удалю потом)
-document.addEventListener('keydown', (e) => {
-    if (e.key !== '0') return;
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            bgMusic.pause();
+        } else if (isMusicPlaying) {
+            bgMusic.play().catch(() => {});
+        }
+    });
 
-    clearTimeout(introTimer);
-    clearTimeout(newsTimer);
+    window.addEventListener('blur', () => {
+        bgMusic.pause();
+    });
 
-    const current = Object.keys(scenes).find(name => scenes[name].classList.contains('active'));
-
-    // Мы ещё не в новостях — прыгаем сразу в первую историю
-    if (current !== 'news') {
-        shakeVideo.pause();
-        newsVideo.pause();
-        startNewsScene();  
-        return;
-    }
-
-    // Мы в новостях — на следующую или в пэкшот
-    btnNextNews.classList.remove('show', 'hide-up');
-    btnGoCongrats.classList.remove('show', 'hide-down');
-
-    if (currentNewsIndex < selectedNews.length - 1) {
-        currentNewsIndex++;
-        loadNews(currentNewsIndex);
-    } else {
-        newsVideo.pause();
-        startPackshotScene();
-    }
-});
+    window.addEventListener('focus', () => {
+        if (isMusicPlaying) {
+            bgMusic.play().catch(() => {});
+        }
+    });
 });
 
